@@ -6,7 +6,8 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
-    private static final String BASE_URL = BuildConfig.API_BASE_URL;
+//    private static final String BASE_URL = BuildConfig.API_BASE_URL; dipakai di branch `dev`
+    private static final String BASE_URL = "http://192.168.1.193/web-laravel/restapi/public/";
     public static Retrofit retrofit = null;
 
     // Token Sanctum hasil login. Dipakai untuk rute yang butuh auth:sanctum.
@@ -20,7 +21,7 @@ public class ApiClient {
         return authToken;
     }
 
-    public static AuthApiService getAuthService() {
+    public static ApiService getAuthService() {
         if (retrofit == null) {
             HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
             loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
@@ -31,7 +32,8 @@ public class ApiClient {
                         okhttp3.Request.Builder builder = chain.request().newBuilder()
                                 // Wajib: middleware api.key di Laravel memeriksa header X-API-KEY.
                                 .header("X-API-KEY", BuildConfig.API_KEY)
-                                .header("Accept", "application/json");
+                                .header("Accept", "application/json")
+                                .header("X-Client-App", "AndroidApp");   // tambahan: asal request. Yang di ApiService dihapus
                         if (authToken != null && !authToken.isEmpty()) {
                             builder.header("Authorization", "Bearer " + authToken);
                         }
@@ -45,6 +47,6 @@ public class ApiClient {
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }
-        return retrofit.create(AuthApiService.class);
+        return retrofit.create(ApiService.class);
     }
 }
