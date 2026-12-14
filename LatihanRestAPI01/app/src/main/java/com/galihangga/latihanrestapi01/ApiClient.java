@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 //    private static final String BASE_URL = BuildConfig.API_BASE_URL; dipakai di branch `dev`
-    private static final String BASE_URL = "http://192.168.1.193/web-laravel/restapi/public/";
+    private static final String BASE_URL = "http://172.16.56.121/web-laravel/restapi/public/";
     public static Retrofit retrofit = null;
 
     // Token Sanctum hasil login. Dipakai untuk rute yang butuh auth:sanctum.
